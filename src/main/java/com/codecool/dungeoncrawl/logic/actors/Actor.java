@@ -1,9 +1,7 @@
 package com.codecool.dungeoncrawl.logic.actors;
 
 import com.codecool.dungeoncrawl.logic.Cell;
-<<<<<<< HEAD
 import com.codecool.dungeoncrawl.logic.Drawable;
-=======
 import com.codecool.dungeoncrawl.logic.CellType;
 import com.codecool.dungeoncrawl.logic.Drawable;
 import com.codecool.dungeoncrawl.logic.enemies.Enemy;
@@ -11,45 +9,26 @@ import com.codecool.dungeoncrawl.logic.landscapes.UnlockedDoor;
 import com.codecool.dungeoncrawl.logic.landscapes.Tombstone;
 
 import java.util.ArrayList;
->>>>>>> repo-sprint1/development
 
 public abstract class Actor implements Drawable {
     private Cell cell;
     private int health = 10;
-<<<<<<< HEAD
-=======
     private int attack = 5;
     private int money = 0;
     private boolean picked = false;
 
     private boolean hasKey = false;
     private final ArrayList<String> items = new ArrayList<>();
->>>>>>> repo-sprint1/development
 
     public Actor(Cell cell) {
         this.cell = cell;
         this.cell.setActor(this);
     }
 
-<<<<<<< HEAD
-    public void move(int dx, int dy) {
-        Cell nextCell = cell.getNeighbor(dx, dy);
-        cell.setActor(null);
-        nextCell.setActor(this);
-        cell = nextCell;
-    }
-
-    public int getHealth() {
-        return health;
-    }
-
-=======
     public boolean restrictMovement(Cell nextCell) {
         return nextCell.getObstacle() == null &&
                 nextCell.getEnemy() == null;
     }
-
-
 
     public void move(int dx, int dy) {
         Cell nextCell = cell.getNeighbor(dx, dy);
@@ -104,19 +83,17 @@ public abstract class Actor implements Drawable {
 
     public int getHealth() { return health; }
 
->>>>>>> repo-sprint1/development
     public Cell getCell() {
         return cell;
     }
 
-<<<<<<< HEAD
     public int getX() {
         return cell.getX();
     }
 
     public int getY() {
         return cell.getY();
-=======
+    }
     public int getAttack(){
         return attack;
     }
@@ -140,6 +117,5 @@ public abstract class Actor implements Drawable {
     public void fight(Actor player, Enemy enemy){
         enemy.setHealth(enemy.getHealth() - player.getAttack());
         player.setHealth(player.getHealth() - enemy.getAttack());
->>>>>>> repo-sprint1/development
     }
 }

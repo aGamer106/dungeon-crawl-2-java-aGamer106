@@ -1,15 +1,6 @@
 package com.codecool.dungeoncrawl.logic;
 
 import com.codecool.dungeoncrawl.logic.actors.Player;
-<<<<<<< HEAD
-
-public class GameMap {
-    private int width;
-    private int height;
-    private Cell[][] cells;
-
-    private Player player;
-=======
 import com.codecool.dungeoncrawl.logic.enemies.*;
 import com.codecool.dungeoncrawl.logic.items.Key;
 import com.codecool.dungeoncrawl.logic.landscapes.*;
@@ -27,8 +18,6 @@ public class GameMap {
     private Player player;
     private final ArrayList<Enemy> enemies = new ArrayList<>();
     private final ArrayList<Weapon> weapons = new ArrayList<>();
-
->>>>>>> repo-sprint1/development
 
     public GameMap(int width, int height, CellType defaultCellType) {
         this.width = width;
@@ -49,8 +38,6 @@ public class GameMap {
         this.player = player;
     }
 
-<<<<<<< HEAD
-=======
     public void addKnight(Cell cell, int health, int attack, int money) {
         Enemy knight = new Knight(cell, health, attack, money);
         enemies.add(knight);
@@ -156,7 +143,6 @@ public class GameMap {
         return enemies;
     }
 
->>>>>>> repo-sprint1/development
     public Player getPlayer() {
         return player;
     }

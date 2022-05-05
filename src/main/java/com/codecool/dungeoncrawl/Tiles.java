@@ -10,13 +10,9 @@ import java.util.Map;
 public class Tiles {
     public static int TILE_WIDTH = 32;
 
-<<<<<<< HEAD
     private static Image tileset = new Image("/tiles.png", 543 * 2, 543 * 2, true, false);
     private static Map<String, Tile> tileMap = new HashMap<>();
-=======
-    private static final Image tileset = new Image("/tiles.png", 543 * 2, 543 * 2, true, false);
-    private static final Map<String, Tile> tileMap = new HashMap<>();
->>>>>>> repo-sprint1/development
+
     public static class Tile {
         public final int x, y, w, h;
         Tile(int i, int j) {
@@ -33,8 +29,6 @@ public class Tiles {
         tileMap.put("floor", new Tile(2, 0));
         tileMap.put("player", new Tile(27, 0));
         tileMap.put("skeleton", new Tile(29, 6));
-<<<<<<< HEAD
-=======
         tileMap.put("door", new Tile(4, 9));
         tileMap.put("key", new Tile(16, 23));
         tileMap.put("bat", new Tile(26, 8));
@@ -56,7 +50,6 @@ public class Tiles {
         tileMap.put("tombstone", new Tile(0, 14));
         tileMap.put("unlockeddoor", new Tile(6, 9));
 
->>>>>>> repo-sprint1/development
     }
 
     public static void drawTile(GraphicsContext context, Drawable d, int x, int y) {

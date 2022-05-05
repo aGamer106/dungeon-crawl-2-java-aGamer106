@@ -1,13 +1,11 @@
 package com.codecool.dungeoncrawl;
 
-<<<<<<< HEAD
 import com.codecool.dungeoncrawl.dao.GameDatabaseManager;
 import com.codecool.dungeoncrawl.logic.Cell;
 import com.codecool.dungeoncrawl.logic.GameMap;
 import com.codecool.dungeoncrawl.logic.MapLoader;
 import com.codecool.dungeoncrawl.logic.actors.Player;
 import javafx.application.Application;
-=======
 import com.codecool.dungeoncrawl.logic.Cell;
 import com.codecool.dungeoncrawl.logic.CellType;
 import com.codecool.dungeoncrawl.logic.GameMap;
@@ -15,12 +13,11 @@ import com.codecool.dungeoncrawl.logic.MapLoader;
 import com.codecool.dungeoncrawl.logic.enemies.Enemy;
 import javafx.application.Application;
 import javafx.concurrent.Task;
->>>>>>> repo-sprint1/development
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-<<<<<<< HEAD
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
@@ -34,21 +31,6 @@ import javafx.stage.Stage;
 import java.sql.SQLException;
 
 public class Main extends Application {
-    GameMap map = MapLoader.loadMap();
-=======
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import javafx.scene.paint.Color;
-import javafx.stage.Stage;
-
-import static javafx.animation.Animation.INDEFINITE;
-
-public class Main extends Application {
     private final static String[] maps = {"/map.txt", "/map2.txt", "/map3.txt"};
     private int currentLevel = 0;
     GameMap map = MapLoader.loadMap(maps[currentLevel]);
@@ -59,7 +41,6 @@ public class Main extends Application {
     Label healthLabel = new Label();
     GameDatabaseManager dbManager;
     Button quitButton = new Button("Quit");
-    Label healthLabel = new Label();
     Label attackLabel = new Label();
     Label inventoryLabel = new Label();
 
@@ -78,8 +59,6 @@ public class Main extends Application {
 
         ui.add(new Label("Health: "), 0, 0);
         ui.add(healthLabel, 1, 0);
-
-        BorderPane borderPane = new BorderPane();
 
         ui.add(new Label("Attack Damage: "), 0, 5);
         ui.add(attackLabel, 1, 0);
@@ -103,39 +82,15 @@ public class Main extends Application {
         primaryStage.setScene(scene);
         refresh();
         scene.setOnKeyPressed(this::onKeyPressed);
-        scene.setOnKeyReleased(this::onKeyReleased);
 
         primaryStage.setTitle("Dungeon Crawl");
         primaryStage.show();
     }
 
-    private void onKeyReleased(KeyEvent keyEvent) {
-        KeyCombination exitCombinationMac = new KeyCodeCombination(KeyCode.W, KeyCombination.SHORTCUT_DOWN);
-        KeyCombination exitCombinationWin = new KeyCodeCombination(KeyCode.F4, KeyCombination.ALT_DOWN);
-        if (exitCombinationMac.match(keyEvent)
-                || exitCombinationWin.match(keyEvent)
-                || keyEvent.getCode() == KeyCode.ESCAPE) {
-            exit();
-        }
-        scene.getStylesheets().add("CSS/Button.css");
-        primaryStage.setScene(scene);
-        refresh();
-        scene.setOnKeyPressed(this::onKeyPressed);
-
-        primaryStage.setTitle("Dungeon Crawl");
-        primaryStage.show();
-        playMusic();
-        quitButton.setOnAction(this::handleQuitButtonEvent);
-
-
-
-
-    }
-
-    private void playMusic(){
-        MediaPlayer mediaPlayer = new MediaPlayer(new Media(getClass().getResource("/sound/music.mp3").toExternalForm()));
-        mediaPlayer.play();
-    }
+//    private void playMusic(){
+//        MediaPlayer mediaPlayer = new MediaPlayer(new Media(getClass().getResource("/sound/music.mp3").toExternalForm()));
+//        mediaPlayer.play();
+//    }
 
     private void handleQuitButtonEvent(javafx.event.ActionEvent actionEvent) {
         System.exit(100);
@@ -169,16 +124,6 @@ public class Main extends Application {
                 Player player = map.getPlayer();
                 dbManager.savePlayer(player);
                 break;
-        }
-    }
-                moveEnemies();
-                refresh();
-                break;
-            case RIGHT:
-                map.getPlayer().move(1,0);
-                moveEnemies();
-                refresh();
-                break;
             case T:
                 currentLevel = 0;
                 map = MapLoader.loadMap(maps[currentLevel]);
@@ -186,14 +131,13 @@ public class Main extends Application {
                 refresh();
                 break;
         }
+
         if (map.getPlayer().getCell().getType().equals(CellType.TELEPORT)) {
             currentLevel++;
             map = MapLoader.loadMap(maps[currentLevel]);
             refresh();
         }
-        if (map.getPlayer().getHealth() <= 0) {
-            /* TODO exit game and show gameOver scene */
-        }
+
         /* TODO uncomment when implemented
         refreshEnemies();
         */

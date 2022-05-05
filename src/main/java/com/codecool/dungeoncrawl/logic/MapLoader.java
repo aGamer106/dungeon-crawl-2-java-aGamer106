@@ -1,27 +1,9 @@
 package com.codecool.dungeoncrawl.logic;
-
 import com.codecool.dungeoncrawl.logic.actors.Player;
-<<<<<<< HEAD
-import com.codecool.dungeoncrawl.logic.actors.Skeleton;
-=======
->>>>>>> repo-sprint1/development
-
 import java.io.InputStream;
 import java.util.Scanner;
 
 public class MapLoader {
-<<<<<<< HEAD
-    public static GameMap loadMap() {
-        InputStream is = MapLoader.class.getResourceAsStream("/map.txt");
-        Scanner scanner = new Scanner(is);
-        int width = scanner.nextInt();
-        int height = scanner.nextInt();
-
-        scanner.nextLine(); // empty line
-
-        GameMap map = new GameMap(width, height, CellType.EMPTY);
-        for (int y = 0; y < height; y++) {
-=======
     public static GameMap loadMap(String mapName) {
         InputStream is = MapLoader.class.getResourceAsStream(mapName);
         assert is != null;
@@ -34,13 +16,11 @@ public class MapLoader {
         scanner.nextLine(); // empty line
 
 
-
         GameMap map = new GameMap(width, height, CellType.EMPTY);
         for (int y = 0; y < height; y++) {
             if (!scanner.hasNextLine()) {
                 break;
             }
->>>>>>> repo-sprint1/development
             String line = scanner.nextLine();
             for (int x = 0; x < width; x++) {
                 if (x < line.length()) {
@@ -51,23 +31,12 @@ public class MapLoader {
                             break;
                         case '#':
                             cell.setType(CellType.WALL);
-<<<<<<< HEAD
-=======
                             map.addWall(cell);
->>>>>>> repo-sprint1/development
                             break;
                         case '.':
                             cell.setType(CellType.FLOOR);
                             break;
                         case 's':
-<<<<<<< HEAD
-                            cell.setType(CellType.FLOOR);
-                            new Skeleton(cell);
-                            break;
-                        case '@':
-                            cell.setType(CellType.FLOOR);
-                            map.setPlayer(new Player(cell, "Player"));
-=======
                             cell.setType(CellType.SKELETON);
                             map.addSkeleton(cell, 5, 2, 5);
                             break;
@@ -144,7 +113,6 @@ public class MapLoader {
                         case '@':
                             cell.setType(CellType.FLOOR);
                             map.setPlayer(new Player(cell));
->>>>>>> repo-sprint1/development
                             break;
                         default:
                             throw new RuntimeException("Unrecognized character: '" + line.charAt(x) + "'");
@@ -154,8 +122,4 @@ public class MapLoader {
         }
         return map;
     }
-<<<<<<< HEAD
-
-=======
->>>>>>> repo-sprint1/development
 }

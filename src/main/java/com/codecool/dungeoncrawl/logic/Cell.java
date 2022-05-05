@@ -1,23 +1,16 @@
 package com.codecool.dungeoncrawl.logic;
 
 import com.codecool.dungeoncrawl.logic.actors.Actor;
-<<<<<<< HEAD
-=======
 import com.codecool.dungeoncrawl.logic.enemies.Enemy;
 import com.codecool.dungeoncrawl.logic.items.Key;
 import com.codecool.dungeoncrawl.logic.landscapes.Landscape;
 import com.codecool.dungeoncrawl.logic.obstacles.Door;
 import com.codecool.dungeoncrawl.logic.obstacles.Obstacle;
 import com.codecool.dungeoncrawl.logic.weapons.Weapon;
->>>>>>> repo-sprint1/development
 
 public class Cell implements Drawable {
     private CellType type;
     private Actor actor;
-<<<<<<< HEAD
-    private GameMap gameMap;
-    private int x, y;
-=======
     private Enemy enemy;
     private Weapon weapon;
     private Obstacle obstacle;
@@ -27,7 +20,6 @@ public class Cell implements Drawable {
     private Landscape landscape;
     private final GameMap gameMap;
     private final int x, y;
->>>>>>> repo-sprint1/development
 
     Cell(GameMap gameMap, int x, int y, CellType type) {
         this.gameMap = gameMap;
@@ -48,8 +40,6 @@ public class Cell implements Drawable {
         this.actor = actor;
     }
 
-<<<<<<< HEAD
-=======
     public void setObstacle(Obstacle obstacle) {
         this.obstacle = obstacle;
     }
@@ -70,13 +60,10 @@ public class Cell implements Drawable {
         this.key = key;
     }
 
->>>>>>> repo-sprint1/development
     public Actor getActor() {
         return actor;
     }
 
-<<<<<<< HEAD
-=======
     public Obstacle getObstacle() { return obstacle; }
 
     public Enemy getEnemy() { return enemy; }
@@ -87,7 +74,6 @@ public class Cell implements Drawable {
 
     public Door getDoor() { return door; }
 
->>>>>>> repo-sprint1/development
     public Cell getNeighbor(int dx, int dy) {
         return gameMap.getCell(x + dx, y + dy);
     }

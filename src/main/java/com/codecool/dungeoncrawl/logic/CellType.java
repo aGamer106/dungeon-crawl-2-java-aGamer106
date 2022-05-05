@@ -3,9 +3,7 @@ package com.codecool.dungeoncrawl.logic;
 public enum CellType {
     EMPTY("empty"),
     FLOOR("floor"),
-<<<<<<< HEAD
-    WALL("wall");
-=======
+    WALL("wall"),
     PLAYER("player"),
     BAT("bat"),
     SKELETON("skeleton"),
@@ -26,11 +24,8 @@ public enum CellType {
     PEAK("peak"),
     HIGHLAND("highland"),
     END("end"),
-    WALL("wall"),
     TOMBSTONE("tombstone"),
     UNLOCKEDDOOR("unlockeddoor");
-
->>>>>>> repo-sprint1/development
 
     private final String tileName;
 
