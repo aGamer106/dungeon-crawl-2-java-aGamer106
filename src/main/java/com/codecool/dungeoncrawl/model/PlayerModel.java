@@ -5,23 +5,45 @@ import com.codecool.dungeoncrawl.logic.actors.Player;
 public class PlayerModel extends BaseModel {
     private String playerName;
     private int hp;
+    private int attack;
+    private int defense;
     private int x;
     private int y;
+    private boolean isBearFed;
+    private boolean isGrassCut;
+    private int grassToCut;
+    private int onLevel;
+    private String inventory;
 
-    public PlayerModel(String playerName, int x, int y) {
+    public PlayerModel(String playerName, int hp, int attack, int defense, int x, int y,
+                       boolean isBearFed, boolean isGrassCut, int grassToCut, int onLevel, String inventory) {
         this.playerName = playerName;
+        this.hp = hp;
+        this.attack = attack;
+        this.defense = defense;
         this.x = x;
         this.y = y;
+        this.isBearFed = isBearFed;
+        this.isGrassCut = isGrassCut;
+        this.grassToCut = grassToCut;
+        this.onLevel = onLevel;
+        this.inventory = inventory;
     }
 
     public PlayerModel(Player player) {
         this.playerName = player.getName();
+        this.hp = player.getHealth();
+        this.attack = player.getAttack();
+        this.defense = player.getDefense();
         this.x = player.getX();
         this.y = player.getY();
-
-        this.hp = player.getHealth();
-
+        this.isBearFed = player.getIsBearFed();
+        this.isGrassCut = player.isGrassCut();
+        this.grassToCut = player.getGrassToCut();
+        this.onLevel = player.getLevelNumber();
+        this.inventory = player.getInventoryAsString();
     }
+
 
     public String getPlayerName() {
         return playerName;
@@ -53,5 +75,61 @@ public class PlayerModel extends BaseModel {
 
     public void setY(int y) {
         this.y = y;
+    }
+
+    public int getAttack() {
+        return attack;
+    }
+
+    public void setAttack(int attack) {
+        this.attack = attack;
+    }
+
+    public int getDefense() {
+        return defense;
+    }
+
+    public void setDefense(int defense) {
+        this.defense = defense;
+    }
+
+    public boolean isBearFed() {
+        return isBearFed;
+    }
+
+    public void setBearFed(boolean BearFed) {
+        isBearFed = BearFed;
+    }
+
+    public boolean isGrassCut() {
+        return isGrassCut;
+    }
+
+    public void setGrassCut(boolean grassCut) {
+        isGrassCut = grassCut;
+    }
+
+    public int getGrassToCut() {
+        return grassToCut;
+    }
+
+    public void setGrassToCut(int grassToCut) {
+        this.grassToCut = grassToCut;
+    }
+
+    public int getOnLevel() {
+        return onLevel;
+    }
+
+    public void setOnLevel(int onLevel) {
+        this.onLevel = onLevel;
+    }
+
+    public String getInventoryAsString() {
+        return inventory;
+    }
+
+    public void setInventoryAsString(String inventory) {
+        this.inventory = inventory;
     }
 }

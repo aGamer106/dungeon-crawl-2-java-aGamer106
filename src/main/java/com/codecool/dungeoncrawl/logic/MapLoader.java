@@ -1,26 +1,26 @@
 package com.codecool.dungeoncrawl.logic;
-import com.codecool.dungeoncrawl.logic.actors.Player;
+
+import com.codecool.dungeoncrawl.logic.actors.*;
+import com.codecool.dungeoncrawl.logic.items.*;
+import com.codecool.dungeoncrawl.logic.environment.*;
+
 import java.io.InputStream;
 import java.util.Scanner;
 
 public class MapLoader {
-    public static GameMap loadMap(String mapName) {
-        InputStream is = MapLoader.class.getResourceAsStream(mapName);
-        assert is != null;
+    public static GameMap loadMap(int level) {
+        String fileName;
+        if (level == 1) fileName = "/map.txt";
+        else fileName = "/map2.txt";
+        InputStream is = MapLoader.class.getResourceAsStream(fileName);
         Scanner scanner = new Scanner(is);
-
         int width = scanner.nextInt();
         int height = scanner.nextInt();
 
-
         scanner.nextLine(); // empty line
-
 
         GameMap map = new GameMap(width, height, CellType.EMPTY);
         for (int y = 0; y < height; y++) {
-            if (!scanner.hasNextLine()) {
-                break;
-            }
             String line = scanner.nextLine();
             for (int x = 0; x < width; x++) {
                 if (x < line.length()) {
@@ -31,88 +31,178 @@ public class MapLoader {
                             break;
                         case '#':
                             cell.setType(CellType.WALL);
-                            map.addWall(cell);
                             break;
                         case '.':
                             cell.setType(CellType.FLOOR);
                             break;
-                        case 's':
-                            cell.setType(CellType.SKELETON);
-                            map.addSkeleton(cell, 5, 2, 5);
+                        case 'C':
+                            cell.setType(CellType.FLOOR);
+                            new Bear(cell);
                             break;
-                        case 'd':
-                            cell.setType(CellType.DOOR);
-                            map.addDoor(cell);
+//                        case '@':
+//                            cell.setType(CellType.FLOOR);
+//                            new Player(cell);
+//                            break;
+                        case 'c':
+                            cell.setType(CellType.FLOOR);
+                            new Cheese(cell);
+                            break;
+                        case 'G':
+                            cell.setType(CellType.FLOOR);
+                            new Ghost(cell);
                             break;
                         case 'k':
-                            cell.setType(CellType.KEY);
-                            map.addKey(cell);
+                            cell.setType(CellType.FLOOR);
+                            new GardenKey(cell);
                             break;
-                        case 'b':
-                            cell.setType(CellType.BAT);
-                            map.addBat(cell, 2, 1, 2);
+                        case 'K':
+                            cell.setType(CellType.FLOOR);
+                            new CellarKey(cell);
                             break;
-                        case '/':
-                            cell.setType(CellType.SWORD);
-                            map.addSword(cell);
+                        case 'W':
+                            cell.setType(CellType.FLOOR);
+                            new Bat(cell);
                             break;
-                        case 'w':
-                            cell.setType(CellType.WATER);
-                            map.addWater(cell);
+                        case '+':
+                            cell.setType(CellType.FLOOR);
+                            new Grass(cell);
+                            map.raiseGrassCounter();
                             break;
-                        case '$':
-                            cell.setType(CellType.BRIDGE);
-                            map.addBridge(cell);
-                            break;
-                        case 't':
-                            cell.setType(CellType.TREE);
-                            map.addTree(cell);
-                            break;
-                        case 'h':
-                            cell.setType(CellType.TAVERN);
-                            map.addTavern(cell);
-                            break;
-                        case '>':
-                            cell.setType(CellType.BEAR);
-                            map.addBear(cell, 8, 4, 7);
-                            break;
-                        case 'f':
-                            cell.setType(CellType.FENCE);
-                            map.addFence(cell);
-                            break;
-                        case 'u':
-                            cell.setType(CellType.BUSH);
-                            map.addBush(cell);
-                            break;
-                        case 'n':
-                            cell.setType(CellType.KNIGHT);
-                            map.addKnight(cell, 30, 15, 12);
-                            break;
-                        case 'T':
-                            cell.setType(CellType.TELEPORT);
+                        case '-':
+                            cell.setType(CellType.FLOOR);
+                            new CuttedGrass(cell);
                             break;
                         case 'a':
-                            cell.setType(CellType.AXE);
-                            map.addAxe(cell);
+                            cell.setType(CellType.FLOOR);
+                            new Apple(cell);
                             break;
-                        case 'p':
-                            cell.setType(CellType.PEASANT);
-                            map.addPeasant(cell);
+                        case 'h':
+                            cell.setType(CellType.FLOOR);
+                            new Meat(cell);
                             break;
-                        case 'e':
-                            cell.setType(CellType.END);
+                        case 'w':
+                            cell.setType(CellType.WALL);
+                            new SpiderWeb(cell);
                             break;
-                        case '!':
-                            cell.setType(CellType.PEAK);
-                            map.addPeak(cell);
+                        case 'x':
+                            cell.setType(CellType.WALL);
+                            new Bones(cell);
+                            break;
+                        case 't':
+                            cell.setType(CellType.FLOOR);
+                            new Torch(cell);
                             break;
                         case 'l':
-                            cell.setType(CellType.HIGHLAND);
-                            map.addHighland(cell);
+                            cell.setType(CellType.WALL);
+                            new Lamp(cell);
                             break;
-                        case '@':
+                        case 'b':
                             cell.setType(CellType.FLOOR);
-                            map.setPlayer(new Player(cell));
+                            new LightBulb(cell);
+                            break;
+                        case 'o':
+                            cell.setType(CellType.DOOR);
+                            new CellarDoor(cell);
+                            break;
+                        case 'O':
+                            cell.setType(CellType.DOOR);
+                            new GardenDoor(cell);
+                            break;
+                        case 'f':
+                            cell.setType(CellType.WALL);
+                            new Fence(cell);
+                            break;
+                        case 'F':
+                            cell.setType(CellType.FLOOR);
+                            new Gate(cell);
+                            break;
+                        case 'đ':
+                            cell.setType(CellType.WALL);
+                            new Toilet(cell);
+                            break;
+                        case '×':
+                            cell.setType(CellType.WALL);
+                            new Tub(cell);
+                            break;
+                        case 'Đ':
+                            cell.setType(CellType.WALL);
+                            new Bed(cell);
+                            break;
+                        case 'T':
+                            cell.setType(CellType.WALL);
+                            new Tv(cell);
+                            break;
+                        case '1':
+                            cell.setType(CellType.WALL);
+                            new Sofa1(cell);
+                            break;
+                        case '2':
+                            cell.setType(CellType.WALL);
+                            new Sofa2(cell);
+                            break;
+                        case 'ß':
+                            cell.setType(CellType.WALL);
+                            new Window(cell);
+                            break;
+                        case '<':
+                            cell.setType(CellType.STAIR);
+                            new StairUp(cell);
+                            break;
+                        case '>':
+                            cell.setType(CellType.STAIR);
+                            new StairDown(cell);
+                            break;
+                        case '3':
+                            cell.setType(CellType.WALL);
+                            new Cross1(cell);
+                            break;
+                        case '4':
+                            cell.setType(CellType.WALL);
+                            new Cross2(cell);
+                            break;
+                        case 'B':
+                            cell.setType(CellType.WALL);
+                            new Book(cell);
+                            break;
+                        case 'm':
+                            cell.setType(CellType.WALL);
+                            new Mirror(cell);
+                            break;
+                        case '$':
+                            cell.setType(CellType.FLOOR);
+                            new Bread(cell);
+                            break;
+                        case 'p':
+                            cell.setType(CellType.FLOOR);
+                            new Pear(cell);
+                            break;
+                        case 'r':
+                            cell.setType(CellType.FLOOR);
+                            new Carrot(cell);
+                            break;
+                        case '&':
+                            cell.setType(CellType.FLOOR);
+                            new Medal(cell);
+                            break;
+                        case 'S':
+                            cell.setType(CellType.FLOOR);
+                            new Scrub(cell);
+                            break;
+                        case '7':
+                            cell.setType(CellType.WALL);
+                            new Ufo(cell);
+                            break;
+                        case '8':
+                            cell.setType(CellType.WALL);
+                            new Beam(cell);
+                            break;
+                        case '9':
+                            cell.setType(CellType.WALL);
+                            new Cow(cell);
+                            break;
+                        case '€':
+                            cell.setType(CellType.FLOOR);
+                            new Knife(cell);
                             break;
                         default:
                             throw new RuntimeException("Unrecognized character: '" + line.charAt(x) + "'");

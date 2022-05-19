@@ -4,28 +4,8 @@ public enum CellType {
     EMPTY("empty"),
     FLOOR("floor"),
     WALL("wall"),
-    PLAYER("player"),
-    BAT("bat"),
-    SKELETON("skeleton"),
-    KNIGHT("knight"),
-    BEAR("bear"),
-    SWORD("sword"),
-    WATER("water"),
-    BRIDGE("bridge"),
-    TAVERN("tavern"),
     DOOR("door"),
-    KEY("key"),
-    AXE("axe"),
-    TREE("tree"),
-    FENCE("fence"),
-    BUSH("bush"),
-    TELEPORT("beacon"),
-    PEASANT("peasant"),
-    PEAK("peak"),
-    HIGHLAND("highland"),
-    END("end"),
-    TOMBSTONE("tombstone"),
-    UNLOCKEDDOOR("unlockeddoor");
+    STAIR("stair");
 
     private final String tileName;
 

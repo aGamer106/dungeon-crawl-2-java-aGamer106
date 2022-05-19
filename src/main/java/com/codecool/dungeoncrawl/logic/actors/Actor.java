@@ -1,90 +1,90 @@
 package com.codecool.dungeoncrawl.logic.actors;
 
 import com.codecool.dungeoncrawl.logic.Cell;
-import com.codecool.dungeoncrawl.logic.Drawable;
 import com.codecool.dungeoncrawl.logic.CellType;
+import com.codecool.dungeoncrawl.logic.Direction;
 import com.codecool.dungeoncrawl.logic.Drawable;
-import com.codecool.dungeoncrawl.logic.enemies.Enemy;
-import com.codecool.dungeoncrawl.logic.landscapes.UnlockedDoor;
-import com.codecool.dungeoncrawl.logic.landscapes.Tombstone;
 
-import java.util.ArrayList;
+import java.io.Serializable;
+import java.util.Random;
 
-public abstract class Actor implements Drawable {
-    private Cell cell;
-    private int health = 10;
-    private int attack = 5;
-    private int money = 0;
-    private boolean picked = false;
-
-    private boolean hasKey = false;
-    private final ArrayList<String> items = new ArrayList<>();
+public abstract class Actor implements Drawable, Serializable {
+    protected Random random = new Random();
+    protected Direction direction;
+    protected Cell cell;
+    protected String name;
+    protected int health = 10;
+    protected int attack = 5;
+    protected int defense = 2;
 
     public Actor(Cell cell) {
         this.cell = cell;
         this.cell.setActor(this);
     }
 
-    public boolean restrictMovement(Cell nextCell) {
-        return nextCell.getObstacle() == null &&
-                nextCell.getEnemy() == null;
+    protected Actor() {
     }
 
     public void move(int dx, int dy) {
         Cell nextCell = cell.getNeighbor(dx, dy);
-        if (restrictMovement(nextCell)) {
+        if (nextCell.getType() != CellType.WALL &&
+            nextCell.getActor() == null) {
             cell.setActor(null);
-            if (nextCell.getType() == CellType.SWORD || nextCell.getType() == CellType.AXE) {
-                this.attack += nextCell.getWeapon().getAttack();
-                items.add(nextCell.getWeapon().getTileName());
-                this.picked = true;
-            }
             nextCell.setActor(this);
             cell = nextCell;
         }
-        if (nextCell.getEnemy() != null) {
-            fight(this, nextCell.getEnemy());
-            if (nextCell.getEnemy().getHealth() <= 0) {
-                this.money += nextCell.getEnemy().getMoney();
-                nextCell.setEnemy(null);
-                nextCell.setLandscape(new Tombstone(nextCell));
-                nextCell.setType(CellType.TOMBSTONE);
+    }
+    public void moveActors(int dx, int dy, int width, int height) {
+        int currentX = this.getX();
+        int currentY = this.getY();
+        if (currentX + dx < width &&
+                currentX + dx >= 0 &&
+                currentY + dy < height &&
+                currentY + dy >= 0) {
+            Cell nextCell = cell.getNeighbor(dx, dy);
+            if (nextCell.getActor() == null) {
+                cell.setActor(null);
+                nextCell.setActor(this);
+                cell = nextCell;
             }
         }
-        if (nextCell.getKey() != null) {
-            hasKey = true;
-            items.add(nextCell.getKey().getTileName());
-            nextCell.setKey(null);
-            nextCell.setType(CellType.FLOOR);
-        }
-        if (nextCell.getType() == CellType.DOOR) {
-            if (hasKey) {
-                nextCell.setObstacle(null);
-                nextCell.setLandscape(new UnlockedDoor(nextCell));
-                nextCell.setType(CellType.UNLOCKEDDOOR);
-            }
-        }
-        if (nextCell.getType() == CellType.TAVERN) {
-            if (money >= 3) {
-                health += 12;
-                money -= 3;
-            }
-        }
-
     }
 
-    public boolean pickUpWeapon() {
-        return picked;
+    public void moveRandomly() {
+        direction = Direction.values()[random.nextInt(4)];
+        move(direction.getDx(), direction.getDy());
     }
 
-    public void setPicked() {
-        this.picked = false;
+    public String getName() {
+        return name;
     }
 
-    public int getHealth() { return health; }
+    public int getHealth() {
+        return health;
+    }
+
+    public int getAttack() {
+        return attack;
+    }
+
+    public int getDefense() {
+        return defense;
+    }
+
+    public void changeHealth(int dh) {
+        this.health = health - dh;
+    }
+
+    public boolean checkIfDead() {
+        return getHealth() <= 0;
+    }
 
     public Cell getCell() {
         return cell;
+    }
+
+    public void setCell(Cell cell) {
+        this.cell = cell;
     }
 
     public int getX() {
@@ -94,28 +94,8 @@ public abstract class Actor implements Drawable {
     public int getY() {
         return cell.getY();
     }
-    public int getAttack(){
-        return attack;
-    }
 
-    public int getMoney() {
-        return money;
-    }
+    public void setX(int position) { cell.setX(position); }
 
-    public void setHealth(int health){
-        this.health = health;
-    }
-
-    public ArrayList<String> getItems() {
-        return items;
-    }
-
-    private boolean isDoorClosed(Cell nextCell){
-        return nextCell.getType().equals(CellType.DOOR);
-    }
-
-    public void fight(Actor player, Enemy enemy){
-        enemy.setHealth(enemy.getHealth() - player.getAttack());
-        player.setHealth(player.getHealth() - enemy.getAttack());
-    }
+    public void setY(int position) { cell.setY(position); }
 }

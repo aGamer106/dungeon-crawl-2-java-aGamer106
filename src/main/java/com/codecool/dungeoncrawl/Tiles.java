@@ -12,7 +12,6 @@ public class Tiles {
 
     private static Image tileset = new Image("/tiles.png", 543 * 2, 543 * 2, true, false);
     private static Map<String, Tile> tileMap = new HashMap<>();
-
     public static class Tile {
         public final int x, y, w, h;
         Tile(int i, int j) {
@@ -24,31 +23,53 @@ public class Tiles {
     }
 
     static {
-        tileMap.put("empty", new Tile(0, 0));
-        tileMap.put("wall", new Tile(10, 17));
-        tileMap.put("floor", new Tile(2, 0));
-        tileMap.put("player", new Tile(27, 0));
-        tileMap.put("skeleton", new Tile(29, 6));
-        tileMap.put("door", new Tile(4, 9));
-        tileMap.put("key", new Tile(16, 23));
-        tileMap.put("bat", new Tile(26, 8));
-        tileMap.put("sword", new Tile(4, 30));
-        tileMap.put("water", new Tile(8, 5));
-        tileMap.put("bridge", new Tile(4, 6));
-        tileMap.put("tree", new Tile(4, 2));
-        tileMap.put("tavern", new Tile(8, 20));
-        tileMap.put("bear", new Tile(30, 8));
-        tileMap.put("fence", new Tile(2, 3));
-        tileMap.put("bush", new Tile(7, 1));
-        tileMap.put("knight", new Tile(29, 0));
-        tileMap.put("beacon", new Tile(22, 3));
-        tileMap.put("axe", new Tile(8, 29));
-        tileMap.put("peasant", new Tile(25, 1));
-        tileMap.put("end", new Tile(23, 11));
-        tileMap.put("peak", new Tile(1, 12));
-        tileMap.put("highland", new Tile(2, 11));
-        tileMap.put("tombstone", new Tile(0, 14));
-        tileMap.put("unlockeddoor", new Tile(6, 9));
+        tileMap.put("empty", new Tile(0, 0));  //
+        tileMap.put("wall", new Tile(10, 17));  // #
+        tileMap.put("floor", new Tile(17, 0));  // .
+        tileMap.put("player", new Tile(25, 0));  // @
+        tileMap.put("Bear", new Tile(30, 8));  // C
+        tileMap.put("garden key", new Tile(16, 23));  // k
+        tileMap.put("cellar key", new Tile(17, 23));  // K
+        tileMap.put("cheese", new Tile(18, 28));  // c
+        tileMap.put("Ghost of your mother-in-law", new Tile(26, 6));  // G
+        tileMap.put("Bat", new Tile(26, 8));  // W
+        tileMap.put("grass", new Tile(0, 2));  // +
+        tileMap.put("cutted grass", new Tile(5, 0));  //-
+        tileMap.put("apple", new Tile(15, 29));  // a
+        tileMap.put("meat", new Tile(16, 28));  // h
+        tileMap.put("spiderweb", new Tile(2, 15));  // w
+        tileMap.put("bones", new Tile(0, 15)); // x
+        tileMap.put("torch", new Tile(4, 15)); // t
+        tileMap.put("lamp", new Tile(1, 7)); // l
+        tileMap.put("light bulb", new Tile(29, 11)); // b
+        tileMap.put("closed garden door", new Tile(3, 4)); // O
+        tileMap.put("open garden door", new Tile(4, 4)); // O
+        tileMap.put("closed cellar door", new Tile(3, 3)); // o
+        tileMap.put("open cellar door", new Tile(4, 3)); // o
+        tileMap.put("fence", new Tile(1, 3)); // f
+        tileMap.put("gate", new Tile(3, 3)); // F
+        tileMap.put("toilet", new Tile(12, 10)); //đ
+        tileMap.put("tub", new Tile(13, 10)); // ×
+        tileMap.put("bed", new Tile(5, 8)); // Đ
+        tileMap.put("tv", new Tile(2, 8)); // T
+        tileMap.put("sofa1", new Tile(6, 8)); // 1
+        tileMap.put("sofa2", new Tile(7, 8)); // 2
+        tileMap.put("window", new Tile(12, 17)); // ß
+        tileMap.put("stairUp", new Tile(2, 6)); // <
+        tileMap.put("stairDown", new Tile(3, 6));// >
+        tileMap.put("cross1", new Tile(25, 12)); // 3
+        tileMap.put("cross2", new Tile(25, 13)); // 4
+        tileMap.put("books", new Tile(3, 7)); // B
+        tileMap.put("mirror", new Tile(0, 8)); // m
+        tileMap.put("bread", new Tile(15, 28)); // $
+        tileMap.put("pear", new Tile(16, 29)); // p
+        tileMap.put("carrot", new Tile(18, 30)); // r
+        tileMap.put("medal", new Tile(13, 30)); // &
+        tileMap.put("Scrub", new Tile(24, 1)); // S
+        tileMap.put("ufo", new Tile(14, 20)); // 7
+        tileMap.put("beam", new Tile(14, 18)); // 8
+        tileMap.put("cow", new Tile(27, 7)); // 9
+        tileMap.put("knife", new Tile(0, 28)); // €
 
     }
 
