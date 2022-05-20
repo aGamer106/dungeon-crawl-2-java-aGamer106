@@ -213,6 +213,7 @@ public class Main extends Application {
         try {
             dbManager.setup();
         } catch (SQLException ex) {
+            System.out.println(ex.getMessage());
             System.out.println("Cannot connect to database.");
         }
     }

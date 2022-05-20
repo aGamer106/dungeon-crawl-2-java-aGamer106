@@ -3,6 +3,7 @@ package com.codecool.dungeoncrawl.dao;
 import com.codecool.dungeoncrawl.logic.actors.Player;
 import com.codecool.dungeoncrawl.model.GameState;
 import com.codecool.dungeoncrawl.model.PlayerModel;
+import com.codecool.dungeoncrawl.properties.ApplicationProperties;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -98,13 +99,13 @@ public class GameDatabaseManager {
 
     private DataSource connect() throws SQLException {
         PGSimpleDataSource dataSource = new PGSimpleDataSource();
-        String dbName = System.getenv("PSQL_DB_NAME");
-        String user = System.getenv("PSQL_USER_NAME");
-        String password = System.getenv("PSQL_PASSWORD");
+        ApplicationProperties properties = new ApplicationProperties();
 
-        dataSource.setDatabaseName(dbName);
-        dataSource.setUser(user);
-        dataSource.setPassword(password);
+
+        dataSource.setServerName(properties.readProperty("server"));
+        dataSource.setUser(properties.readProperty("user"));
+        dataSource.setDatabaseName(properties.readProperty("database"));
+        dataSource.setPassword(properties.readProperty("password"));
 
         System.out.println("Trying to connect");
         dataSource.getConnection().close();

@@ -39,10 +39,10 @@ public class MapLoader {
                             cell.setType(CellType.FLOOR);
                             new Bear(cell);
                             break;
-//                        case '@':
-//                            cell.setType(CellType.FLOOR);
-//                            new Player(cell);
-//                            break;
+                        case '@':
+                            cell.setType(CellType.FLOOR);
+                            new Player(cell);
+                            break;
                         case 'c':
                             cell.setType(CellType.FLOOR);
                             new Cheese(cell);
